@@ -24,3 +24,8 @@
 @media(max-width:350px){.wk-hint{display:none}.wk-book{padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){.wk-lab *{transition:none!important;animation:none!important}}
 @media(max-width:650px){.wk-text{min-height:calc(clamp(49px,13vw,74px)*1.82 + 53px)}.wk-text h1 br,.wk-text h2 br{display:initial}.wk-text em{margin-left:0}}
+/* Both chapters occupy the same vertical space. The photo must not jump. */
+.wk-text h1,.wk-text h2{max-width:none}
+.wk-text em{white-space:nowrap}
+@media(min-width:651px){.wk-text{min-height:calc(clamp(40px,5.25vw,88px)*1.82 + 105px)}.wk-text h1,.wk-text h2{font-size:clamp(40px,5.25vw,88px)}}
+@media(max-width:650px){.wk-text{min-height:calc(clamp(49px,13vw,74px)*1.82 + 58px)}}
