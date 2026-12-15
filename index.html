@@ -4,15 +4,83 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>WERK 47 · Freie Kfz-Werkstatt · Design-Demo</title>
-<meta name="description" content="WERK 47 ist ein unveröffentlichtes Website-Konzept für eine freie Kfz-Werkstatt in Berlin.">
-<link rel="preload" as="image" href="assets/werk47-v2/ankunft.jpg">
+<meta name="description" content="WERK 47 ist ein interaktives Website-Konzept für eine freie Kfz-Werkstatt in Berlin.">
+<link rel="preload" as="image" href="assets/werk47-v2/annahme.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/werk47-v2/scenes.css?v=film-v3">
-<script src="assets/app.js?v=film-v3" defer></script>
+<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=1">
+<script src="assets/werk47-v2/lab.js?v=1" defer></script>
+<script src="assets/app.js?v=lab-v1" defer></script>
 </head>
 <body>
 <a class="skip" href="#leistungen">Zu den Leistungen</a>
 <main>
+<section id="werkstatt-lab" class="wk-lab" data-mode="annahme" aria-label="Interaktive Werkstatt">
+ <header class="wk-top">
+  <a class="wk-brand" href="#werkstatt-lab" aria-label="WERK 47, Startseite"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>WERK<span>47</span><small>KFZ-WERKSTATT</small></span></a>
+  <nav aria-label="Übersicht"><a href="#start">Werkstattfilm</a><a href="#leistungen">Leistungen</a></nav>
+  <a class="wk-book" href="#termin">Termin anfragen <span aria-hidden="true">↗</span></a>
+ </header>
+ <div class="wk-grid">
+  <div class="wk-copy">
+   <p class="wk-kicker"><span></span> Die Werkstatt <b> / </b> Interaktiv</p>
+   <div class="wk-chapters" aria-label="Werkstattschritt auswählen">
+    <button type="button" data-wk="annahme" aria-pressed="true"><small>01</small> Annahme</button>
+    <button type="button" data-wk="bremsen" aria-pressed="false"><small>02</small> Bremsen</button>
+   </div>
+   <div class="wk-text" aria-live="polite">
+    <div data-wk-copy="annahme">
+     <h1>Rein ins<br><em>Werk.</em></h1>
+     <p>Du bringst dein Auto. Wir hören zu und klären gemeinsam, was wir uns ansehen.</p>
+    </div>
+    <div data-wk-copy="bremsen" hidden>
+     <h2>Rad ab.<br><em>Mehr sehen.</em></h2>
+     <p>Erst ohne Rad sehen wir, wie Bremsscheibe und Beläge tatsächlich aussehen.</p>
+    </div>
+   </div>
+   <div class="wk-actions"><button type="button" data-wk-next>Bremsen ansehen <span aria-hidden="true">→</span></button><a href="#start">Werkstattfilm <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <figure class="wk-figure">
+   <div class="wk-visual">
+    <svg class="wk-scene" viewBox="0 0 960 540" role="img" aria-labelledby="wk-img-title">
+     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Im zweiten Schritt wird das Hinterrad zur Seite bewegt.</title>
+     <defs>
+      <clipPath id="wk-wheel-cut"><ellipse cx="647" cy="380" rx="48" ry="46"/></clipPath>
+      <radialGradient id="wk-spot" cx="68%" cy="71%" r="62%"><stop stop-color="#f2a35a" stop-opacity=".22"/><stop offset="1" stop-color="#3b2411" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wk-metal"><stop stop-color="#b6bac0"/><stop offset=".45" stop-color="#5a626b"/><stop offset=".52" stop-color="#e0e1e2"/><stop offset=".75" stop-color="#898e94"/><stop offset="1" stop-color="#c5c6c7"/></radialGradient>
+      <linearGradient id="wk-caliper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffbf82"/><stop offset="1" stop-color="#96603b"/></linearGradient>
+     </defs>
+     <image href="assets/werk47-v2/annahme.jpg" x="0" y="0" width="960" height="540"/>
+     <rect class="wk-light" width="960" height="540" fill="url(#wk-spot)"/>
+     <g class="wk-disc" transform="translate(647 380)">
+      <ellipse rx="49" ry="45" fill="#121619" stroke="#262a2e" stroke-width="2"/>
+      <circle r="33" fill="url(#wk-metal)" stroke="#d4d7d9" stroke-width=".8"/>
+      <circle r="29" fill="none" stroke="#343a40" stroke-width="2" stroke-dasharray="1 3.45"/>
+      <circle r="24" fill="none" stroke="#383e46" stroke-width=".6"/>
+      <circle r="15" fill="#6c757d" stroke="#b6bbc3" stroke-width="1"/>
+      <path d="M22-24q8-1 14 7l2 15-6 7-6-4 1-13z" fill="url(#wk-caliper)" stroke="#f4ba86" stroke-width="1"/>
+      <circle r="6.5" fill="#33393f" stroke="#c6c6c5" stroke-width="1.5"/>
+      <g fill="#293037">
+       <circle cy="-11" r="1.8"/><circle cx="10.45" cy="-3.4" r="1.8"/><circle cx="6.5" cy="8.9" r="1.8"/><circle cx="-6.5" cy="8.9" r="1.8"/><circle cx="-10.45" cy="-3.4" r="1.8"/>
+      </g>
+     </g>
+     <g class="wk-wheel">
+      <g clip-path="url(#wk-wheel-cut)"><image href="assets/werk47-v2/annahme.jpg" x="0" y="0" width="960" height="540"/></g>
+     </g>
+     <g class="wk-callout">
+      <circle cx="647" cy="380" r="48" fill="none" stroke="#ffd0aa" stroke-dasharray="3 5" stroke-opacity=".8"/>
+      <path d="M614 343 573 291H507" fill="none" stroke="#ffd0aa" stroke-width="1.35"/>
+      <rect x="498" y="275" width="101" height="18" rx="3" fill="#161819"/>
+      <text x="503" y="288" fill="#ffe1c9" font-size="12" font-family="system-ui,sans-serif">Bremsscheibe</text>
+     </g>
+    </svg>
+    <span class="wk-bay" aria-hidden="true">WERK 47 <i></i> BÜHNE 01</span>
+   </div>
+   <figcaption><span class="wk-caption"><i></i><span data-wk-caption>Fahrzeug steht bereit</span></span><span class="wk-hint">Wischen oder auswählen</span></figcaption>
+  </figure>
+ </div>
+</section>
+
 <section class="hero-track" id="start" aria-label="Fünf Schritte durch die Werkstatt">
  <div class="hero-stage">
   <header class="header">
@@ -30,7 +98,7 @@
 <article class="hero hero-panel scene-ankunft is-active" data-scene="0">
 <div class="hero-images" aria-hidden="true"><div class="hero-bg"></div></div><div class="hero-shade"></div>
 <div class="hero-inner frame"><p class="tech eyebrow"><span class="indexline"></span> 01 / ANKUNFT IN DER WERKSTATT</p>
-<h1 class="scene-title">Rein ins<br><em>Werk.</em></h1>
+<h2 class="scene-title">Rein ins<br><em>Werk.</em></h2>
 <p class="intro">Du bringst dein Auto zu uns. Wir hören zu und klären, was beim Termin ansteht.</p>
 <div class="hero-actions"><a class="button button-primary" href="#termin">Termin anfragen <b aria-hidden="true"></b></a><a class="plain" href="#leistungen">Direkt zu den Leistungen <span aria-hidden="true">↓</span></a></div>
 </div></article>

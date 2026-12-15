@@ -64,7 +64,7 @@ function stopIntro(){
 film.muted=true;
 film.addEventListener('loadedmetadata',()=>{
  ghost=film.currentTime;
- if(!introTried&&pinned.matches&&scrollY<6&&!document.hidden){
+ if(!introTried&&pinned.matches&&Math.abs(track.getBoundingClientRect().top)<6&&!document.hidden){
   introTried=true;intro=true;film.playbackRate=1.45;
   film.play().catch(stopIntro);
  }else scrub();
@@ -80,22 +80,27 @@ function paintHero(){
  const r=shop.getBoundingClientRect();
  shop.style.setProperty('--shopZoom',1.025+clamp(1-r.top/innerHeight)*.10);
  if(!pinned.matches)return;
+ loadFilmIfNear();
  const distance=track.offsetHeight-stageRoot.offsetHeight,top=-track.getBoundingClientRect().top;
  target=scrollTime(clamp(top/Math.max(1,distance)));
- if(scrollY>=6)stopIntro();
+ if(Math.abs(track.getBoundingClientRect().top)>=6)stopIntro();
  const viewport=stageRoot.getBoundingClientRect();
  if(viewport.bottom<=0||viewport.top>=innerHeight)return;
  if(film.readyState<2||film.error)showScene(sceneAt(target));
  scrub();
 }
 function requestPaint(){if(!paintPending){paintPending=true;requestAnimationFrame(paintHero);}}
+function loadFilmIfNear(){
+ const r=stageRoot.getBoundingClientRect();
+ if(pinned.matches&&!film.getAttribute('src')&&r.top<innerHeight+120&&r.bottom>0){film.preload='auto';film.src=film.dataset.src;}
+}
 function setMode(){
  track.classList.toggle('is-pinned',pinned.matches);
  track.style.height=pinned.matches?'430svh':'';
  activeScene=-1;
  if(pinned.matches){
   showScene(sceneAt(film.readyState?film.currentTime:0));
-  if(!film.getAttribute('src')){film.preload='auto';film.src=film.dataset.src;}
+  loadFilmIfNear();
   paintHero();
  }else{
   stopIntro();
