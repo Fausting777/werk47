@@ -1,0 +1,11 @@
+.hero-panel[data-scene="0"] .hero-bg{background-image:url(ankunft.jpg)}
+.hero-panel[data-scene="1"] .hero-bg{background-image:url(annahme.jpg)}
+.hero-panel[data-scene="2"] .hero-bg{background-image:url(hebebuehne.jpg)}
+.hero-panel[data-scene="3"] .hero-bg{background-image:url(bremsen.jpg)}
+.hero-panel[data-scene="4"] .hero-bg{background-image:url(auspuff.jpg)} 
+.hero-panel .hero-video {object-position: center center}
+@media (max-width:720px) {
+  .hero-panel[data-scene="0"] .hero-video {object-position:54% top}
+  .hero-panel[data-scene="1"] .hero-video {object-position:61% top}
+  .hero-panel[data-scene="3"] .hero-video {object-position:39% top}
+}
