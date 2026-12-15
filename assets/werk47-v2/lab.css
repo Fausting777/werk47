@@ -66,3 +66,24 @@
 .wk-engine-bay,.wk-hood-strut{opacity:0;transition:opacity .22s ease .19s}
 .wk-hood-strut{transition-delay:0s}
 .wk-lab[data-mode=diagnose][data-hood=open] :is(.wk-engine-bay,.wk-hood-strut){opacity:1;transition-delay:.09s}
+
+/* Chapters follow page scroll without moving the fixed camera. */
+.wk-scroll.is-wk-sticky .wk-lab{position:sticky;top:0}
+.wk-final-book[hidden],.wk-handover[hidden]{display:none}
+.wk-lab .wk-final-book{font-weight:750;color:#25180f;padding:0 12px;min-height:44px}
+.wk-lab .wk-final-book:hover{color:#25180f}
+.wk-drive-layer{opacity:0;pointer-events:none;transition:opacity .16s ease}
+.wk-lab[data-mode=abfahrt] .wk-drive-layer{opacity:1}
+.wk-lab[data-mode=abfahrt] .wk-drive-car{transition:transform 1.75s cubic-bezier(.44,.07,.61,.89);transform:translateX(0)}
+.wk-lab[data-mode=abfahrt]:is([data-drive=moving],[data-drive=done]) .wk-drive-car{transform:translateX(-875px)}
+.wk-lab[data-drive-reset] .wk-drive-car{transition:none!important}
+.wk-handover{position:absolute;z-index:3;top:13px;right:13px;width:min(48%,228px);color:#ede2d7;background:#15191aeb;border:1px solid #e8a87862;border-radius:4px;padding:8px 10px;box-shadow:0 12px 28px #0007;font:11px/1.26 ui-monospace,monospace;animation:wk-in .3s ease both;pointer-events:none}
+.wk-handover>div{display:flex;align-items:center;justify-content:space-between;font-weight:700;gap:4px;padding-bottom:5px}
+.wk-handover strong{font:8px/1.2 ui-monospace,monospace;color:#e8a878;border:1px solid #e8a87866;border-radius:2px;padding:2px 3px}
+.wk-handover ul{margin:0;padding:0;list-style:none;color:#b9bdbb}
+.wk-handover li{padding:3px 0;border-top:1px solid #ffffff27}.wk-handover li::before{content:'✓';margin-right:7px;color:#e8a878}
+@media(min-width:1181px){.wk-chapters{gap:4px}.wk-chapters button{padding-inline:6px;font-size:.81rem}}
+@media(max-width:650px){.wk-scroll.is-wk-sticky .wk-lab{padding-bottom:20px}.wk-scroll.is-wk-sticky .wk-top{min-height:54px}.wk-scroll.is-wk-sticky .wk-grid{gap:10px;margin-top:17px}.wk-chapters{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;overscroll-behavior-inline:contain}.wk-chapters button{flex:0 0 auto;padding-inline:8px}.wk-handover{width:min(53%,228px);top:6px;right:6px;padding:4px 6px;font-size:clamp(9px,2.4vw,11px)}.wk-handover li{padding:2px 0}}
+
+.wk-lab[data-mode=abfahrt] .wk-actions>a[href="#start"]{display:none}
+@media(max-height:730px){.wk-scroll.is-wk-sticky .wk-lab{padding-bottom:18px}.wk-scroll.is-wk-sticky .wk-grid{margin-top:24px}.wk-scroll.is-wk-sticky .wk-top{min-height:56px}}

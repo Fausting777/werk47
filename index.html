@@ -8,16 +8,17 @@
 <link rel="preload" as="image" href="assets/werk47-v2/annahme.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/werk47-v2/scenes.css?v=film-v3">
-<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=6">
-<script src="assets/werk47-v2/lab.js?v=6" defer></script>
+<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=7">
+<script src="assets/werk47-v2/lab.js?v=7" defer></script>
 <script src="assets/app.js?v=lab-v1" defer></script>
 </head>
 <body>
 <a class="skip" href="#leistungen">Zu den Leistungen</a>
 <main>
+<div class="wk-scroll" id="werkstatt-tour">
 <section id="werkstatt-lab" class="wk-lab" data-mode="annahme" aria-label="Interaktive Werkstatt">
  <header class="wk-top">
-  <a class="wk-brand" href="#werkstatt-lab" aria-label="WERK 47, Startseite"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>WERK<span>47</span><small>KFZ-WERKSTATT</small></span></a>
+  <a class="wk-brand" href="#werkstatt-tour" aria-label="WERK 47, Startseite"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>WERK<span>47</span><small>KFZ-WERKSTATT</small></span></a>
   <nav aria-label="Übersicht"><a href="#start">Werkstattfilm</a><a href="#leistungen">Leistungen</a></nav>
   <a class="wk-book" href="#termin">Termin anfragen <span aria-hidden="true">↗</span></a>
  </header>
@@ -29,6 +30,7 @@
     <button type="button" data-wk="bremsen" aria-pressed="false"><small>02</small> Bremsen</button>
     <button type="button" data-wk="lift" aria-pressed="false"><small>03</small> Hebebühne</button>
     <button type="button" data-wk="diagnose" aria-pressed="false"><small>04</small> Diagnose</button>
+    <button type="button" data-wk="abfahrt" aria-pressed="false"><small>05</small> Abfahrt</button>
    </div>
    <div class="wk-text" aria-live="polite">
     <div data-wk-copy="annahme">
@@ -47,13 +49,17 @@
      <h2>Licht an.<br><em>Wir prüfen.</em></h2>
      <p>Haube auf, Licht an. Wir prüfen die Beleuchtung und lesen den Fehlerspeicher aus.</p>
     </div>
+    <div data-wk-copy="abfahrt" hidden>
+     <h2>Fertig.<br><em>Gute Fahrt.</em></h2>
+     <p>Wir erklären dir den Befund und die nächsten Schritte. Dann geht’s wieder auf die Straße.</p>
+    </div>
    </div>
-   <div class="wk-actions"><button type="button" data-wk-next>Bremsen ansehen <span aria-hidden="true">→</span></button><a href="#start">Werkstattfilm <span aria-hidden="true">↓</span></a></div>
+   <div class="wk-actions"><button type="button" data-wk-next>Bremsen ansehen <span aria-hidden="true">→</span></button><a class="button button-primary wk-final-book" href="#termin" hidden>Termin anfragen <b aria-hidden="true"></b></a><a href="#start">Werkstattfilm <span aria-hidden="true">↓</span></a></div>
   </div>
   <figure class="wk-figure">
    <div class="wk-visual">
     <svg class="wk-scene" viewBox="0 0 960 540" role="img" aria-labelledby="wk-img-title">
-     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Wähle zwischen Annahme, Bremsen, Hebebühne und Diagnose.</title>
+     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Fünf Szenen von der Fahrzeugannahme bis zur Abfahrt.</title>
      <defs>
       <path id="wk-hood-outline" d="M192 323Q208 311 225 307L274 300L324 290L354 284L378 284L383 290L359 300L316 305L266 313L233 323L209 327Z"/>
       <clipPath id="wk-hood-cut"><use href="#wk-hood-outline"/></clipPath>
@@ -86,11 +92,11 @@
      <image href="assets/werk47-v2/annahme.jpg" x="0" y="0" width="960" height="540"/>
      <g class="wk-lift-layer">
       <!-- The cleared parking spot is painted behind the separate vehicle layer. -->
-      <g class="wk-lift-cleanplate" mask="url(#wk-lift-cleared)">
+      <g class="wk-lift-cleanplate"><g id="wk-cleared-bay" mask="url(#wk-lift-cleared)">
        <g clip-path="url(#wk-lift-wall)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540" transform="matrix(1 0 0 3.11 0 -342)"/></g>
        <g clip-path="url(#wk-lift-floor)" mask="url(#wk-floor-blend)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540" transform="matrix(1 0 0 1.43 0 -281)"/></g>
        <rect x="163" y="223" width="619" height="207" fill="url(#wk-floor-shade)"/>
-      </g>
+      </g></g>
       <ellipse cx="474" cy="419" rx="290" ry="20" fill="url(#wk-lift-shadow)" class="wk-lift-shadow"/>
       <g class="wk-lift-rails">
        <path d="M338 386 375 374 573 374 596 381 584 391 353 394Z" fill="url(#wk-lift-rail)" stroke="#422b1f" stroke-width="2"/>
@@ -102,6 +108,14 @@
        <path d="M486 305v39h57" fill="none" stroke="#ffdab6" stroke-width="1.25" stroke-dasharray="3 4"/>
        <circle cx="486" cy="305" r="3" fill="#ffdab6"/><rect x="542" y="335" width="109" height="20" rx="3" fill="#181a1b" fill-opacity=".92"/>
        <text x="550" y="349" fill="#ffe1c9" font-size="12" font-family="system-ui,sans-serif">Unterboden</text>
+      </g>
+     </g>
+     <g class="wk-drive-layer" aria-hidden="true">
+      <use href="#wk-cleared-bay"/>
+      <g class="wk-drive-car">
+       <ellipse cx="474" cy="413" rx="283" ry="17" fill="url(#wk-lift-shadow)"/>
+       <g clip-path="url(#wk-lift-cut)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540"/></g>
+       <path d="M752 306 737 309 728 306M755 312 747 317 735 315" fill="none" stroke="#ff7766" stroke-width="2.1" stroke-linecap="round"/>
       </g>
      </g>
      <rect class="wk-light" width="960" height="540" fill="url(#wk-spot)"/>
@@ -160,12 +174,17 @@
       <div><dt>Fehlerspeicher</dt><dd>0 Einträge</dd></div>
      </dl>
     </aside>
+    <aside class="wk-handover" aria-label="Demo-Abschluss" hidden>
+     <div><span>Zum Abschluss</span><strong>DEMO</strong></div>
+     <ul><li>Bremsen</li><li>Unterboden</li><li>Elektronik</li></ul>
+    </aside>
     <span class="wk-bay" aria-hidden="true">WERK 47 <i></i> BÜHNE 01</span>
    </div>
-   <figcaption><span class="wk-caption"><i></i><span data-wk-caption role="status">Fahrzeug steht bereit</span></span><span class="wk-hint">Wischen oder auswählen</span></figcaption>
+   <figcaption><span class="wk-caption"><i></i><span data-wk-caption role="status">Fahrzeug steht bereit</span></span><span class="wk-hint">Scrollen oder auswählen</span></figcaption>
   </figure>
  </div>
 </section>
+</div>
 
 <section class="hero-track" id="start" aria-label="Fünf Schritte durch die Werkstatt">
  <div class="hero-stage">
