@@ -9,7 +9,7 @@
  const car=lab.querySelector('.wk-lift-car');
  const scan=lab.querySelector('.wk-scan'),values=scan.querySelector('.wk-scan-values');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let origin=null, motionTimer=0, exitTimer=0, scanTimer=0, lightTimer=0;
+ let origin=null, motionTimer=0, exitTimer=0, scanTimer=0, lightTimer=0, hoodTimer=0;
  function liftStatus(){
   if(lab.dataset.mode==='lift')caption.textContent=lab.dataset.raised==='true'?'Unterboden im Blick':'Fahrzeug steht auf dem Boden';
  }
@@ -28,18 +28,21 @@
   }
  }
  function clearScan(){
-  clearTimeout(scanTimer);clearTimeout(lightTimer);
-  lab.dataset.diagnostic='idle';lab.dataset.lit='false';scan.hidden=true;values.hidden=true;
+  clearTimeout(scanTimer);clearTimeout(lightTimer);clearTimeout(hoodTimer);
+  lab.dataset.diagnostic='idle';lab.dataset.lit='false';lab.dataset.hood='closed';scan.hidden=true;values.hidden=true;
  }
  function startScan(delay=0){
+  const replay=lab.dataset.hood==='open';
   clearScan();scan.hidden=false;
+  const start=Math.max(delay,replay?710:0);
   lab.dataset.diagnostic='scanning';
   caption.textContent='Demo-Prüfung läuft …';
   setAction('Prüfung wiederholen','↻');
   const finish=()=>{lab.dataset.diagnostic='ready';values.hidden=false;caption.textContent='Demo-Prüfung abgeschlossen';};
-  if(reduced.matches){lab.dataset.lit='true';finish();return;}
-  lightTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')lab.dataset.lit='true';},Math.max(delay,65));
-  scanTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')finish();},Math.max(delay+500,1120));
+  if(reduced.matches){lab.dataset.hood='open';lab.dataset.lit='true';finish();return;}
+  hoodTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')lab.dataset.hood='open';},start+35);
+  lightTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')lab.dataset.lit='true';},start+355);
+  scanTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')finish();},start+1180);
  }
  function select(index, focus=false){
   const key=modes[index];

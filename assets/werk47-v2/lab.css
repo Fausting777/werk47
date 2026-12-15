@@ -56,3 +56,13 @@
 @keyframes wk-scan-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(min-width:651px) and (max-width:1180px){.wk-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:295px}.wk-chapters button{text-align:left}}
 @media(max-width:650px){.wk-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-scan{width:min(57%,245px);right:6px;top:6px;padding:4px 6px;font-size:clamp(9px,2.4vw,11px)}.wk-scan-header{margin-bottom:3px}.wk-scan-header strong{font-size:7px}.wk-scan-values div{padding:2px 0}.wk-scan-loading{min-height:34px;padding-top:3px}}
+
+/* Bonnet, engine bay and light beam are independent layers. */
+.wk-hood-rig{opacity:0;transition:opacity .12s linear .48s}
+.wk-lab[data-mode=diagnose][data-hood=open] .wk-hood-rig{opacity:1;transition-delay:0s}
+.wk-lab:not([data-mode=diagnose]) .wk-hood-rig{transition-delay:0s}
+.wk-hood-panel{transform-origin:381px 286px;transform:rotate(0);transition:transform .68s cubic-bezier(.27,.69,.27,1)}
+.wk-lab[data-mode=diagnose][data-hood=open] .wk-hood-panel{transform:rotate(29deg)}
+.wk-engine-bay,.wk-hood-strut{opacity:0;transition:opacity .22s ease .19s}
+.wk-hood-strut{transition-delay:0s}
+.wk-lab[data-mode=diagnose][data-hood=open] :is(.wk-engine-bay,.wk-hood-strut){opacity:1;transition-delay:.09s}

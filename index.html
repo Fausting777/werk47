@@ -8,8 +8,8 @@
 <link rel="preload" as="image" href="assets/werk47-v2/annahme.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/werk47-v2/scenes.css?v=film-v3">
-<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=5">
-<script src="assets/werk47-v2/lab.js?v=5" defer></script>
+<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=6">
+<script src="assets/werk47-v2/lab.js?v=6" defer></script>
 <script src="assets/app.js?v=lab-v1" defer></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
     </div>
     <div data-wk-copy="diagnose" hidden>
      <h2>Licht an.<br><em>Wir prüfen.</em></h2>
-     <p>Wir prüfen das Licht, messen die Spannung und lesen den Fehlerspeicher aus.</p>
+     <p>Haube auf, Licht an. Wir prüfen die Beleuchtung und lesen den Fehlerspeicher aus.</p>
     </div>
    </div>
    <div class="wk-actions"><button type="button" data-wk-next>Bremsen ansehen <span aria-hidden="true">→</span></button><a href="#start">Werkstattfilm <span aria-hidden="true">↓</span></a></div>
@@ -55,6 +55,10 @@
     <svg class="wk-scene" viewBox="0 0 960 540" role="img" aria-labelledby="wk-img-title">
      <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Wähle zwischen Annahme, Bremsen, Hebebühne und Diagnose.</title>
      <defs>
+      <path id="wk-hood-outline" d="M192 323Q208 311 225 307L274 300L324 290L354 284L378 284L383 290L359 300L316 305L266 313L233 323L209 327Z"/>
+      <clipPath id="wk-hood-cut"><use href="#wk-hood-outline"/></clipPath>
+      <linearGradient id="wk-engine-dark" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#292e32"/><stop offset="1" stop-color="#111416"/></linearGradient>
+      <linearGradient id="wk-hood-metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#747b80"/><stop offset=".46" stop-color="#41494e"/><stop offset="1" stop-color="#242b2f"/></linearGradient>
       <linearGradient id="wk-beam" x1="100%" x2="0%" y1="20%" y2="100%"><stop stop-color="#fff5df" stop-opacity=".85"/><stop offset=".38" stop-color="#f8ebd1" stop-opacity=".4"/><stop offset="1" stop-color="#fcf1d7" stop-opacity="0"/></linearGradient>
       <radialGradient id="wk-road-light"><stop stop-color="#fff4d8" stop-opacity=".49"/><stop offset="1" stop-color="#f2dec1" stop-opacity="0"/></radialGradient>
       <filter id="wk-beam-soft" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -101,6 +105,22 @@
       </g>
      </g>
      <rect class="wk-light" width="960" height="540" fill="url(#wk-spot)"/>
+     <g class="wk-hood-rig" aria-hidden="true">
+      <g class="wk-engine-bay">
+       <path d="M195 322 224 307 276 298 326 289 359 283 380 283 389 290 360 299 317 307 274 316 230 326 202 328Z" fill="url(#wk-engine-dark)" stroke="#43494c" stroke-width="1.3"/>
+       <path d="m234 319 20-10 42-9 23 0-5 5-60 13Z" fill="#343a3e" stroke="#52595d" stroke-width=".8"/>
+       <path d="m260 313 38-9m-29 10 34-8m33-8 20-7m-126 31 16-2m82-15 39-10" fill="none" stroke="#6c757a" stroke-width="1" stroke-linecap="round"/>
+       <path d="m312 300 11-2 2 3-10 3Z" fill="#c29455"/>
+       <circle cx="345" cy="295" r="2" fill="#ad8c68"/>
+      </g>
+      <g class="wk-hood-strut"><path d="M320 304 309 250" fill="none" stroke="#252b2e" stroke-width="2.1"/><path d="M316 284 309 250" fill="none" stroke="#757e84" stroke-width=".9"/></g>
+      <g class="wk-hood-panel">
+       <use href="#wk-hood-outline" fill="url(#wk-hood-metal)"/>
+       <g clip-path="url(#wk-hood-cut)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540"/></g>
+       <path d="M194 325 229 322 266 313 316 305 358 300 382 290" fill="none" stroke="#252a2d" stroke-width="1.65" stroke-linecap="round"/>
+       <path d="M207 317 225 310 275 302 323 293 363 286" fill="none" stroke="#d3dade" stroke-opacity=".46" stroke-width=".85" stroke-linecap="round"/>
+      </g>
+     </g>
      <g class="wk-diagnostic-lights" aria-hidden="true">
       <path d="M215 320 198 338 0 441 0 349Z" fill="url(#wk-beam)" filter="url(#wk-beam-soft)"/>
       <ellipse cx="70" cy="419" rx="128" ry="38" fill="url(#wk-road-light)" transform="rotate(-13 70 419)"/>
