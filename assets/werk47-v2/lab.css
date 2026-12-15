@@ -43,3 +43,5 @@
 .wk-lab[data-lift-exit][data-mode=bremsen] .wk-callout{transition-delay:1.13s}
 @media(min-width:651px) and (max-width:950px){.wk-chapters{gap:4px}.wk-chapters button{padding-inline:6px;font-size:.81rem}}
 @media(max-width:650px){.wk-chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.wk-chapters button{padding-inline:6px;font-size:clamp(.75rem,2.7vw,.86rem)}.wk-chapters small{margin-right:2px}}
+.wk-lift-cleanplate{opacity:0;transition:opacity .15s ease .89s}
+.wk-lab[data-mode=lift][data-raised=true] .wk-lift-cleanplate{opacity:1;transition-delay:0s}
