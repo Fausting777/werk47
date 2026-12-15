@@ -8,8 +8,8 @@
 <link rel="preload" as="image" href="assets/werk47-v2/annahme.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/werk47-v2/scenes.css?v=film-v3">
-<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=2">
-<script src="assets/werk47-v2/lab.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=3">
+<script src="assets/werk47-v2/lab.js?v=3" defer></script>
 <script src="assets/app.js?v=lab-v1" defer></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
    <div class="wk-chapters" aria-label="Werkstattschritt auswählen">
     <button type="button" data-wk="annahme" aria-pressed="true"><small>01</small> Annahme</button>
     <button type="button" data-wk="bremsen" aria-pressed="false"><small>02</small> Bremsen</button>
+    <button type="button" data-wk="lift" aria-pressed="false"><small>03</small> Hebebühne</button>
    </div>
    <div class="wk-text" aria-live="polite">
     <div data-wk-copy="annahme">
@@ -37,20 +38,54 @@
      <h2>Rad ab.<br><em>Mehr sehen.</em></h2>
      <p>Erst ohne Rad sehen wir, wie Bremsscheibe und Beläge tatsächlich aussehen.</p>
     </div>
+    <div data-wk-copy="lift" hidden>
+     <h2>Rauf auf<br><em>die Bühne.</em></h2>
+     <p>Von unten prüfen wir Fahrwerk, Leitungen und die Abgasanlage.</p>
+    </div>
    </div>
    <div class="wk-actions"><button type="button" data-wk-next>Bremsen ansehen <span aria-hidden="true">→</span></button><a href="#start">Werkstattfilm <span aria-hidden="true">↓</span></a></div>
   </div>
   <figure class="wk-figure">
    <div class="wk-visual">
     <svg class="wk-scene" viewBox="0 0 960 540" role="img" aria-labelledby="wk-img-title">
-     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Im zweiten Schritt wird das Hinterrad zur Seite bewegt.</title>
+     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Wähle zwischen Annahme, Blick auf die Bremsscheibe und Hebebühne.</title>
      <defs>
+      <path id="wk-car-outline" d="M183 369L187 343Q193 320 210 310Q257 300 328 289L384 255Q412 239 453 236Q515 234 609 237Q671 238 710 253L737 275L749 293L756 310L758 335L767 348L768 367Q762 384 733 390L692 398Q684 423 649 425Q620 424 603 402L326 405Q310 425 278 422Q249 422 237 400L202 397L183 390L178 382Z"/>
+      <clipPath id="wk-lift-cut"><use href="#wk-car-outline"/></clipPath>
+      <clipPath id="wk-lift-wall"><path d="M175 228H778V342H175Z"/></clipPath>
+      <clipPath id="wk-lift-floor"><path d="M175 337H778V428H175Z"/></clipPath>
+      <linearGradient id="wk-floor-shade" x2="0" y2="1"><stop stop-color="#161714" stop-opacity=".33"/><stop offset="1" stop-color="#161714" stop-opacity="0"/></linearGradient>
+      <linearGradient id="wk-lift-rail" x2="0" y2="1"><stop stop-color="#ffd1a0"/><stop offset=".2" stop-color="#be793f"/><stop offset="1" stop-color="#61391f"/></linearGradient>
+      <radialGradient id="wk-lift-shadow"><stop stop-color="#090b0a" stop-opacity=".84"/><stop offset="1" stop-color="#090b0a" stop-opacity="0"/></radialGradient>
+      <filter id="wk-plate-feather" x="-4%" y="-8%" width="108%" height="116%"><feGaussianBlur stdDeviation="1.7"/></filter>
       <clipPath id="wk-wheel-cut"><ellipse cx="647" cy="380" rx="48" ry="46"/></clipPath>
       <radialGradient id="wk-spot" cx="68%" cy="71%" r="62%"><stop stop-color="#f2a35a" stop-opacity=".22"/><stop offset="1" stop-color="#3b2411" stop-opacity="0"/></radialGradient>
       <radialGradient id="wk-metal"><stop stop-color="#b6bac0"/><stop offset=".45" stop-color="#5a626b"/><stop offset=".52" stop-color="#e0e1e2"/><stop offset=".75" stop-color="#898e94"/><stop offset="1" stop-color="#c5c6c7"/></radialGradient>
       <linearGradient id="wk-caliper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffbf82"/><stop offset="1" stop-color="#96603b"/></linearGradient>
      </defs>
      <image href="assets/werk47-v2/annahme.jpg" x="0" y="0" width="960" height="540"/>
+     <g class="wk-lift-layer">
+      <!-- The cleared parking spot is painted behind the separate vehicle layer. -->
+      <g clip-path="url(#wk-lift-cut)">
+       <g filter="url(#wk-plate-feather)">
+        <g clip-path="url(#wk-lift-wall)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540" transform="matrix(1 0 0 1.65 0 -44)"/></g>
+        <g clip-path="url(#wk-lift-floor)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540" y="-91"/></g>
+        <rect x="177" y="230" width="595" height="195" fill="url(#wk-floor-shade)"/>
+       </g>
+      </g>
+      <ellipse cx="474" cy="419" rx="290" ry="20" fill="url(#wk-lift-shadow)" class="wk-lift-shadow"/>
+      <g class="wk-lift-rails">
+       <path d="M338 386 375 374 573 374 596 381 584 391 353 394Z" fill="url(#wk-lift-rail)" stroke="#422b1f" stroke-width="2"/>
+       <path d="M762 377 783 380 759 399 569 402 558 390 729 388Z" fill="url(#wk-lift-rail)" stroke="#422b1f" stroke-width="2"/>
+       <path d="M369 385H576M581 395l153-3" stroke="#f8b67f" stroke-opacity=".7" stroke-width="1.5"/>
+      </g>
+      <g class="wk-lift-car" clip-path="url(#wk-lift-cut)"><image href="assets/werk47-v2/annahme.jpg" width="960" height="540"/></g>
+      <g class="wk-lift-marker">
+       <path d="M486 305v39h57" fill="none" stroke="#ffdab6" stroke-width="1.25" stroke-dasharray="3 4"/>
+       <circle cx="486" cy="305" r="3" fill="#ffdab6"/><rect x="542" y="335" width="109" height="20" rx="3" fill="#181a1b" fill-opacity=".92"/>
+       <text x="550" y="349" fill="#ffe1c9" font-size="12" font-family="system-ui,sans-serif">Unterboden</text>
+      </g>
+     </g>
      <rect class="wk-light" width="960" height="540" fill="url(#wk-spot)"/>
      <g class="wk-disc" transform="translate(647 380)">
       <ellipse rx="49" ry="45" fill="#121619" stroke="#262a2e" stroke-width="2"/>

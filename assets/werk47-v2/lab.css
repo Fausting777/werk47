@@ -29,3 +29,17 @@
 .wk-text em{white-space:nowrap}
 @media(min-width:651px){.wk-text{min-height:calc(clamp(40px,5.25vw,88px)*1.82 + 105px)}.wk-text h1,.wk-text h2{font-size:clamp(40px,5.25vw,88px)}}
 @media(max-width:650px){.wk-text{min-height:calc(clamp(49px,13vw,74px)*1.82 + 58px)}}
+/* The photo never moves. Lift rails, cutout and shadow do. */
+.wk-lift-layer{opacity:0;pointer-events:none;transition:opacity .16s linear .86s}
+.wk-lab[data-mode=lift] .wk-lift-layer{opacity:1;transition-delay:0s}
+.wk-lift-car,.wk-lift-rails{transform:translateY(0);transition:transform 1.04s cubic-bezier(.27,.64,.27,1)}
+.wk-lab[data-mode=lift][data-raised=true] :is(.wk-lift-car,.wk-lift-rails){transform:translateY(-127px)}
+.wk-lift-shadow{opacity:.42;transition:opacity .7s ease}
+.wk-lab[data-mode=lift][data-raised=true] .wk-lift-shadow{opacity:.76}
+.wk-lift-marker{opacity:0;transition:opacity .16s ease}
+.wk-lab[data-mode=lift][data-raised=true] .wk-lift-marker{opacity:1;transition:opacity .45s ease .58s}
+.wk-lab[data-lift-exit][data-mode=bremsen] .wk-wheel{transition-delay:.88s}
+.wk-lab[data-lift-exit][data-mode=bremsen] .wk-disc{transition-delay:.88s}
+.wk-lab[data-lift-exit][data-mode=bremsen] .wk-callout{transition-delay:1.13s}
+@media(min-width:651px) and (max-width:950px){.wk-chapters{gap:4px}.wk-chapters button{padding-inline:6px;font-size:.81rem}}
+@media(max-width:650px){.wk-chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.wk-chapters button{padding-inline:6px;font-size:clamp(.75rem,2.7vw,.86rem)}.wk-chapters small{margin-right:2px}}
