@@ -1,14 +1,15 @@
 (() => {
  const lab=document.querySelector('.wk-lab'); if(!lab)return;
- const modes=['annahme','bremsen','lift'];
+ const modes=['annahme','bremsen','lift','diagnose'];
  const buttons=[...lab.querySelectorAll('[data-wk]')];
  const chapters=lab.querySelector('.wk-chapters');
  const next=lab.querySelector('[data-wk-next]');
  const caption=lab.querySelector('[data-wk-caption]');
  const visual=lab.querySelector('.wk-visual');
  const car=lab.querySelector('.wk-lift-car');
+ const scan=lab.querySelector('.wk-scan'),values=scan.querySelector('.wk-scan-values');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let origin=null, motionTimer=0, exitTimer=0;
+ let origin=null, motionTimer=0, exitTimer=0, scanTimer=0, lightTimer=0;
  function liftStatus(){
   if(lab.dataset.mode==='lift')caption.textContent=lab.dataset.raised==='true'?'Unterboden im Blick':'Fahrzeug steht auf dem Boden';
  }
@@ -26,10 +27,24 @@
    motionTimer=setTimeout(liftStatus,1150);
   }
  }
+ function clearScan(){
+  clearTimeout(scanTimer);clearTimeout(lightTimer);
+  lab.dataset.diagnostic='idle';lab.dataset.lit='false';scan.hidden=true;values.hidden=true;
+ }
+ function startScan(delay=0){
+  clearScan();scan.hidden=false;
+  lab.dataset.diagnostic='scanning';
+  caption.textContent='Demo-Prüfung läuft …';
+  setAction('Prüfung wiederholen','↻');
+  const finish=()=>{lab.dataset.diagnostic='ready';values.hidden=false;caption.textContent='Demo-Prüfung abgeschlossen';};
+  if(reduced.matches){lab.dataset.lit='true';finish();return;}
+  lightTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')lab.dataset.lit='true';},Math.max(delay,65));
+  scanTimer=setTimeout(()=>{if(lab.dataset.mode==='diagnose')finish();},Math.max(delay+500,1120));
+ }
  function select(index, focus=false){
   const key=modes[index];
   if(lab.dataset.mode!==key){
-   clearTimeout(motionTimer);
+   clearTimeout(motionTimer);clearScan();
    if(lab.dataset.mode==='lift'&&!reduced.matches&&lab.dataset.raised==='true'){
     clearTimeout(exitTimer);
     lab.dataset.liftExit='';
@@ -39,6 +54,7 @@
    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
    lab.querySelectorAll('[data-wk-copy]').forEach(p=>p.hidden=p.dataset.wkCopy!==key);
    if(key==='lift')raise(true);
+   else if(key==='diagnose'){lab.dataset.raised='false';startScan('liftExit' in lab.dataset?900:0);}
    else {
     lab.dataset.raised='false';
     caption.textContent=key==='bremsen'?'Bremsscheibe freigelegt':'Fahrzeug steht bereit';
@@ -52,10 +68,11 @@
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
   e.preventDefault();
   const i=modes.indexOf(lab.dataset.mode);
-  select(e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowLeft'?2:1))%3,true);
+  select(e.key==='Home'?0:e.key==='End'?modes.length-1:(i+(e.key==='ArrowLeft'?modes.length-1:1))%modes.length,true);
  });
  next.addEventListener('click',()=>{
   if(lab.dataset.mode==='lift')raise(lab.dataset.raised!=='true');
+  else if(lab.dataset.mode==='diagnose')startScan();
   else select(modes.indexOf(lab.dataset.mode)+1);
  });
  car.addEventListener('transitionend',e=>{if(e.propertyName==='transform'){clearTimeout(motionTimer);liftStatus();}});
@@ -63,7 +80,7 @@
  visual.addEventListener('pointerup',e=>{
   if(!origin||origin.id!==e.pointerId)return;
   const dx=e.clientX-origin.x,dy=e.clientY-origin.y;origin=null;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.25)select(Math.min(2,Math.max(0,modes.indexOf(lab.dataset.mode)+(dx<0?1:-1))));
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.25)select(Math.min(modes.length-1,Math.max(0,modes.indexOf(lab.dataset.mode)+(dx<0?1:-1))));
  });
  visual.addEventListener('pointercancel',()=>origin=null);
 })();

@@ -8,8 +8,8 @@
 <link rel="preload" as="image" href="assets/werk47-v2/annahme.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/werk47-v2/scenes.css?v=film-v3">
-<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=4">
-<script src="assets/werk47-v2/lab.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/werk47-v2/lab.css?v=5">
+<script src="assets/werk47-v2/lab.js?v=5" defer></script>
 <script src="assets/app.js?v=lab-v1" defer></script>
 </head>
 <body>
@@ -28,6 +28,7 @@
     <button type="button" data-wk="annahme" aria-pressed="true"><small>01</small> Annahme</button>
     <button type="button" data-wk="bremsen" aria-pressed="false"><small>02</small> Bremsen</button>
     <button type="button" data-wk="lift" aria-pressed="false"><small>03</small> Hebebühne</button>
+    <button type="button" data-wk="diagnose" aria-pressed="false"><small>04</small> Diagnose</button>
    </div>
    <div class="wk-text" aria-live="polite">
     <div data-wk-copy="annahme">
@@ -42,14 +43,22 @@
      <h2>Rauf auf<br><em>die Bühne.</em></h2>
      <p>Von unten prüfen wir Fahrwerk, Leitungen und die Abgasanlage.</p>
     </div>
+    <div data-wk-copy="diagnose" hidden>
+     <h2>Licht an.<br><em>Wir prüfen.</em></h2>
+     <p>Wir prüfen das Licht, messen die Spannung und lesen den Fehlerspeicher aus.</p>
+    </div>
    </div>
    <div class="wk-actions"><button type="button" data-wk-next>Bremsen ansehen <span aria-hidden="true">→</span></button><a href="#start">Werkstattfilm <span aria-hidden="true">↓</span></a></div>
   </div>
   <figure class="wk-figure">
    <div class="wk-visual">
     <svg class="wk-scene" viewBox="0 0 960 540" role="img" aria-labelledby="wk-img-title">
-     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Wähle zwischen Annahme, Blick auf die Bremsscheibe und Hebebühne.</title>
+     <title id="wk-img-title">Ein Fahrzeug in der Werkstatt. Wähle zwischen Annahme, Bremsen, Hebebühne und Diagnose.</title>
      <defs>
+      <linearGradient id="wk-beam" x1="100%" x2="0%" y1="20%" y2="100%"><stop stop-color="#fff5df" stop-opacity=".85"/><stop offset=".38" stop-color="#f8ebd1" stop-opacity=".4"/><stop offset="1" stop-color="#fcf1d7" stop-opacity="0"/></linearGradient>
+      <radialGradient id="wk-road-light"><stop stop-color="#fff4d8" stop-opacity=".49"/><stop offset="1" stop-color="#f2dec1" stop-opacity="0"/></radialGradient>
+      <filter id="wk-beam-soft" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="wk-lamp-soft" x="-80%" y="-150%" width="260%" height="400%"><feGaussianBlur stdDeviation="3.5"/></filter>
       <path id="wk-car-outline" d="M183 369L187 343Q193 320 210 310Q257 300 328 289L384 255Q412 239 453 236Q515 234 609 237Q671 238 710 253L737 275L749 293L756 310L758 335L767 348L768 367Q762 384 733 390L692 398Q684 423 649 425Q620 424 603 402L326 405Q310 425 278 422Q249 422 237 400L202 397L183 390L178 382Z"/>
       <clipPath id="wk-lift-cut"><use href="#wk-car-outline"/></clipPath>
       <clipPath id="wk-lift-wall"><path d="M145 203H802V365H145Z"/></clipPath>
@@ -92,6 +101,14 @@
       </g>
      </g>
      <rect class="wk-light" width="960" height="540" fill="url(#wk-spot)"/>
+     <g class="wk-diagnostic-lights" aria-hidden="true">
+      <path d="M215 320 198 338 0 441 0 349Z" fill="url(#wk-beam)" filter="url(#wk-beam-soft)"/>
+      <ellipse cx="70" cy="419" rx="128" ry="38" fill="url(#wk-road-light)" transform="rotate(-13 70 419)"/>
+      <path d="M193 334 207 327 228 322 220 330 196 338Z" fill="#fff3d4" filter="url(#wk-lamp-soft)"/>
+      <path d="M194 334 207 327 228 322 218 328 195 338Z" fill="#fff8e9"/>
+      <path d="M752 306 737 309 728 306M755 312 747 317 735 315" fill="none" stroke="#f85b4c" stroke-width="4" filter="url(#wk-lamp-soft)"/>
+      <path d="M752 306 737 309 728 306M755 312 747 317 735 315" fill="none" stroke="#ff786b" stroke-width="1.7" stroke-linecap="round"/>
+     </g>
      <g class="wk-disc" transform="translate(647 380)">
       <ellipse rx="49" ry="45" fill="#121619" stroke="#262a2e" stroke-width="2"/>
       <circle r="33" fill="url(#wk-metal)" stroke="#d4d7d9" stroke-width=".8"/>
@@ -114,9 +131,18 @@
       <text x="503" y="288" fill="#ffe1c9" font-size="12" font-family="system-ui,sans-serif">Bremsscheibe</text>
      </g>
     </svg>
+    <aside class="wk-scan" aria-label="Demonstration der Diagnose" hidden>
+     <div class="wk-scan-header"><span>Fahrzeugcheck</span><strong>DEMO</strong></div>
+     <div class="wk-scan-loading"><span>Prüfung läuft …</span><i></i></div>
+     <dl class="wk-scan-values" hidden>
+      <div><dt>Beleuchtung</dt><dd>Geprüft</dd></div>
+      <div><dt>Bordnetz</dt><dd>12,6 V</dd></div>
+      <div><dt>Fehlerspeicher</dt><dd>0 Einträge</dd></div>
+     </dl>
+    </aside>
     <span class="wk-bay" aria-hidden="true">WERK 47 <i></i> BÜHNE 01</span>
    </div>
-   <figcaption><span class="wk-caption"><i></i><span data-wk-caption>Fahrzeug steht bereit</span></span><span class="wk-hint">Wischen oder auswählen</span></figcaption>
+   <figcaption><span class="wk-caption"><i></i><span data-wk-caption role="status">Fahrzeug steht bereit</span></span><span class="wk-hint">Wischen oder auswählen</span></figcaption>
   </figure>
  </div>
 </section>
